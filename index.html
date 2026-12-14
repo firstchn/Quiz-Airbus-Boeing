@@ -536,6 +536,88 @@ button {
   font-size: 1rem;
 }
 
+
+/* ---------- Responsive / mobile fixes ---------- */
+html { -webkit-text-size-adjust: 100%; }
+button, .subject-item, .mode-item, .subtopic-item { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* subject rows: long notes (SMS/DG/CRM/...) must wrap instead of running under the count */
+.subject-name-wrap { flex: 1 1 auto; }
+.subject-item .subject-note { overflow-wrap: anywhere; }
+.subject-item .subject-count { align-self: center; text-align: right; }
+
+/* quiz top bar: progress + score stay on one line, long topic names get trimmed */
+.quiz-topbar { gap: 10px; flex-wrap: wrap; }
+.quiz-topbar > span:first-child { white-space: nowrap; }
+.live-score { white-space: nowrap; }
+.topic-tag {
+  max-width: 100%; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* long words / codes inside questions and answers never overflow */
+#quiz-question, .option-btn, .review-q, .review-answer-row .value, .feedback-box, .remark-box { overflow-wrap: anywhere; }
+
+/* sticky hover only on real mouse devices (no stuck blue border after a tap on phones) */
+@media (hover: none) {
+  .option-btn:hover { border-color: var(--border); }
+  .option-btn.selected:hover { border-color: var(--accent); }
+  .option-btn.correct:hover { border-color: var(--good); }
+  .option-btn.incorrect:hover { border-color: var(--bad); }
+  .mode-item:hover { border-color: var(--border); }
+  .mode-item:has(input:checked):hover { border-color: var(--accent); }
+  .subtopic-item:hover { background: transparent; }
+}
+
+@media (max-width: 600px) {
+  .app { padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); }
+  .app-header h1 { font-size: 1.2rem; margin: 6px 0 16px; }
+  h2 { font-size: 1.05rem; }
+  .field { margin-bottom: 18px; }
+
+  .subject-item { padding: 12px; }
+  .subtopic-list { margin-left: 6px; }
+  .subtopic-item { padding: 9px 8px; }
+
+  .mode-item { padding: 12px; }
+  .mode-desc { font-size: 0.82rem; line-height: 1.45; }
+
+  /* quiz */
+  .quiz-exit-row { margin-bottom: 8px; }
+  #quiz-question { font-size: 1.05rem; margin-bottom: 16px; }
+  .quiz-image { max-height: 300px; margin-bottom: 16px; }
+  .options-list { gap: 8px; margin-bottom: 16px; }
+  .option-btn { padding: 13px 14px; font-size: 0.95rem; }
+  .feedback-box { margin: 4px 0 14px; }
+
+  /* Back / Next always reachable at the bottom of the screen */
+  .quiz-nav {
+    position: sticky; bottom: 0; z-index: 50;
+    margin: 0 -14px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), var(--bg) 30%);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .quiz-nav .btn-secondary, .quiz-nav .btn-primary { padding: 13px 16px; }
+
+  /* results */
+  .score-summary { gap: 16px; margin-bottom: 20px; }
+  .score-circle { width: 76px; height: 76px; border-width: 5px; font-size: 1.1rem; }
+  .review-item { padding: 12px; }
+  .review-answer-row { flex-direction: column; gap: 1px; margin: 6px 0; }
+  .review-answer-row .label { font-size: 0.78rem; }
+
+  /* modals */
+  .modal-overlay { padding: 14px; }
+  .modal-box { padding: 20px; }
+  #source-image-overlay {
+    align-items: flex-start; overflow-y: auto; padding: 48px 10px 20px;
+  }
+  .modal-box-image { max-width: 100%; width: 100%; padding: 8px; }
+  .modal-box-image img { width: 100%; max-height: none; }
+  .modal-close-btn {
+    position: fixed; top: 10px; right: 10px; width: 36px; height: 36px; z-index: 1001;
+  }
+}
 </style>
 </head>
 <body>
@@ -581,12 +663,12 @@ button {
         <label class="mode-item">
           <input type="radio" name="quiz-mode" value="exam" checked>
           <span><span class="mode-title">Exam mode</span>
-          <span class="mode-desc">ทำให้ครบก่อน แล้วค่อยดูเฉลยและคะแนนตอนจบ</span></span>
+          <span class="mode-desc">ทำให้ครบก่อน แล้วดูเฉลยกับคะแนนตอนจบ</span></span>
         </label>
         <label class="mode-item">
           <input type="radio" name="quiz-mode" value="instant">
           <span><span class="mode-title">Practice mode (instant answer)</span>
-          <span class="mode-desc">ตอบแล้วเฉลยทันทีทีละข้อ และยังนับคะแนนให้ตอนจบ</span></span>
+          <span class="mode-desc">ตอบแล้วเฉลยทันทีทีละข้อ และนับคะแนนให้ด้วย</span></span>
         </label>
         <label class="mode-item">
           <input type="radio" name="quiz-mode" value="learning">
